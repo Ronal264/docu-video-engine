@@ -1,0 +1,16 @@
+{
+  "title": "The Deepest Trench on Earth",
+  "subtitle": "Exploring the Mariana Trench",
+  "scenes": [
+    {
+      "heading": "Chapter I: The Abyss",
+      "narration": "Beneath the western Pacific Ocean lies a scar in the Earth's crust deeper than Mount Everest is tall.",
+      "visual_prompt": "deep dark ocean trench underwater sonar beam abyssal seafloor"
+    },
+    {
+      "heading": "Chapter II: Crushing Pressure",
+      "narration": "At nearly eleven thousand meters down, water pressure exceeds one thousand times that at sea level.",
+      "visual_prompt": "deep sea submersible submarine shining spotlights into pitch black ocean water"
+    }
+  ]
+}
