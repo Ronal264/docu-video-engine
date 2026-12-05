@@ -5,7 +5,7 @@ import subprocess
 import urllib.parse
 import edge_tts
 
-VOICE = "en-US-AndrewMultilingualNeural"  # Deep, authoritative documentary voice
+VOICE = "en-US-AndrewMultilingualNeural"
 
 def get_duration(file_path):
     cmd = [
@@ -21,7 +21,7 @@ async def main():
         data = json.load(f)
 
     manifest = {
-        "title": data.get("title", "Documentary"),
+        "title": data.get("title", "Financial Case Study"),
         "subtitle": data.get("subtitle", ""),
         "scenes": []
     }
@@ -29,24 +29,24 @@ async def main():
     for idx, scene in enumerate(data["scenes"]):
         audio_path = f"public/assets/scene_{idx}.mp3"
         img_path = f"public/assets/scene_{idx}.jpg"
-        
-        # 1. Generate Neural Voiceover
-        communicate = edge_tts.Communicate(scene["narration"], VOICE, rate="-4%")
+
+        communicate = edge_tts.Communicate(scene["narration"], VOICE, rate="-3%")
         await communicate.save(audio_path)
-        
-        # 2. Measure exact audio duration + 0.6s breathing room
+
         duration = round(get_duration(audio_path) + 0.6, 2)
-        
-        # 3. Fetch consistent high-res visual via Pollinations (free, no key)
+
         prompt = urllib.parse.quote(
-            f"cinematic documentary photography, {scene['visual_prompt']}, 8k, dramatic lighting, moody atmosphere, no text"
+            f"editorial financial documentary photography, {scene['visual_prompt']}, moody wall street lighting, dark slate and gold color grading, 8k, no text, no watermarks"
         )
-        img_url = f"https://image.pollinations.ai/prompt/{prompt}?width=1920&height=1080&nologo=true&seed={100 + idx}"
+        img_url = f"https://image.pollinations.ai/prompt/{prompt}?width=1920&height=1080&nologo=true&seed={200 + idx}"
         subprocess.run(["curl", "-sL", img_url, "-o", img_path], check=True)
 
         manifest["scenes"].append({
             "id": idx,
+            "era": scene.get("era", ""),
             "heading": scene.get("heading", ""),
+            "stat_value": scene.get("stat_value", ""),
+            "stat_label": scene.get("stat_label", ""),
             "caption": scene["narration"],
             "audio": f"assets/scene_{idx}.mp3",
             "image": f"assets/scene_{idx}.jpg",
