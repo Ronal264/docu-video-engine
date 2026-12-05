@@ -1,0 +1,44 @@
+name: Render Documentary Video
+
+on:
+  push:
+    paths:
+      - 'script.json'
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install System & Python Dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install edge-tts
+
+      - name: Generate Voiceover & Scene Visuals
+        run: python build_audio.py
+
+      - name: Install Node Dependencies & Render MP4
+        run: |
+          npm install
+          npm run build
+
+      - name: Upload Finished Documentary MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentary-video
+          path: out/video.mp4
+          retention-days: 30
