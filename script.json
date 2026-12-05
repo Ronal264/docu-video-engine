@@ -1,16 +1,22 @@
 {
-  "title": "The Deepest Trench on Earth",
-  "subtitle": "Exploring the Mariana Trench",
+  "title": "The Collapse of Lehman Brothers",
+  "subtitle": "How 158 Years of Wall Street History Vanished in One Weekend",
   "scenes": [
     {
-      "heading": "Chapter I: The Abyss",
-      "narration": "Beneath the western Pacific Ocean lies a scar in the Earth's crust deeper than Mount Everest is tall.",
-      "visual_prompt": "deep dark ocean trench underwater sonar beam abyssal seafloor"
+      "era": "SEPTEMBER 2008",
+      "heading": "The Leverage Trap",
+      "stat_value": "31 : 1",
+      "stat_label": "Debt-to-Equity Ratio",
+      "narration": "By the summer of 2008, Lehman Brothers held over six hundred billion dollars in assets backed by less than twenty billion in shareholder equity.",
+      "visual_prompt": "New York Wall Street skyscraper glass facade at dusk storm clouds dramatic corporate architecture"
     },
     {
-      "heading": "Chapter II: Crushing Pressure",
-      "narration": "At nearly eleven thousand meters down, water pressure exceeds one thousand times that at sea level.",
-      "visual_prompt": "deep sea submersible submarine shining spotlights into pitch black ocean water"
+      "era": "THE SUBPRIME SHOCK",
+      "heading": "Illiquid Mortgage Debt",
+      "stat_value": "$619B",
+      "stat_label": "Largest Bankruptcy in History",
+      "narration": "When housing prices fell, nobody wanted to buy Lehman's mortgage-backed securities, triggering a liquidity freeze across global credit markets.",
+      "visual_prompt": "abandoned trading floor monitors glowing red stock market charts dark financial crisis atmosphere"
     }
   ]
 }
