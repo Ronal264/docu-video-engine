@@ -1,0 +1,13 @@
+{
+  "name": "docu-video-engine",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "remotion render src/index.ts Documentary out/video.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.0"
+  }
+}
