@@ -5,18 +5,53 @@
     {
       "era": "SEPTEMBER 2008",
       "heading": "The Leverage Trap",
+      "visual_type": "bar_chart",
+      "chart_title": "Lehman Brothers Balance Sheet Exposure (Billions USD)",
+      "chart_data": [
+        { "label": "Shareholder Equity", "value": 22, "display": "$22B", "color": "#38bdf8" },
+        { "label": "Short-Term Debt", "value": 197, "display": "$197B", "color": "#f59e0b" },
+        { "label": "Total Assets", "value": 639, "display": "$639B", "color": "#ef4444" }
+      ],
       "stat_value": "31 : 1",
       "stat_label": "Debt-to-Equity Ratio",
-      "narration": "By the summer of 2008, Lehman Brothers held over six hundred billion dollars in assets backed by less than twenty billion in shareholder equity.",
-      "visual_prompt": "New York Wall Street skyscraper glass facade at dusk storm clouds dramatic corporate architecture"
+      "narration": "By the summer of 2008, Lehman Brothers held six hundred thirty-nine billion dollars in assets backed by just twenty-two billion in shareholder equity, leaving almost zero margin for error.",
+      "visual_prompt": "New York Wall Street skyscraper glass facade dramatic daylight corporate headquarters"
     },
     {
-      "era": "THE SUBPRIME SHOCK",
-      "heading": "Illiquid Mortgage Debt",
+      "era": "MARKET PANIC",
+      "heading": "The Stock Freefall",
+      "visual_type": "line_chart",
+      "chart_title": "Lehman Brothers Share Price Collapse (2007 - 2008)",
+      "chart_data": [
+        { "label": "Feb 2007", "value": 86, "display": "$86" },
+        { "label": "Jan 2008", "value": 62, "display": "$62" },
+        { "label": "Jul 2008", "value": 19, "display": "$19" },
+        { "label": "Sep 15, 2008", "value": 0.21, "display": "$0.21" }
+      ],
+      "stat_value": "-99.7%",
+      "stat_label": "Share Value Erased",
+      "narration": "As mortgage losses mounted, investor confidence evaporated. Within eighteen months, Lehman's stock plunged from eighty-six dollars a share down to twenty-one cents.",
+      "visual_prompt": "Wall Street stock exchange trading floor screens financial charts dramatic lighting"
+    },
+    {
+      "era": "SEPTEMBER 15, 2008",
+      "heading": "Systemic Shockwave",
+      "visual_type": "comparison",
+      "chart_title": "Before vs. After Bankruptcy Filing",
+      "compare_left": {
+        "title": "FRIDAY CLOSE",
+        "metric": "4th Largest",
+        "detail": "158-year-old investment bank employing 25,000 people worldwide"
+      },
+      "compare_right": {
+        "title": "MONDAY MORNING",
+        "metric": "$619B Debt",
+        "detail": "Largest Chapter 11 bankruptcy in United States history"
+      },
       "stat_value": "$619B",
-      "stat_label": "Largest Bankruptcy in History",
-      "narration": "When housing prices fell, nobody wanted to buy Lehman's mortgage-backed securities, triggering a liquidity freeze across global credit markets.",
-      "visual_prompt": "abandoned trading floor monitors glowing red stock market charts dark financial crisis atmosphere"
+      "stat_label": "Bankruptcy Filing",
+      "narration": "When federal regulators refused a bailout over the weekend, a century-old Wall Street giant became the largest corporate bankruptcy in history by Monday morning.",
+      "visual_prompt": "Manhattan financial district bridges and skyscrapers morning light editorial photography"
     }
   ]
 }
