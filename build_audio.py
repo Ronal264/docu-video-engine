@@ -5,8 +5,13 @@ import subprocess
 import time
 import urllib.parse
 import edge_tts
+from gtts import gTTS
 
-VOICE = "en-US-AndrewMultilingualNeural"
+VOICES = [
+    "en-US-AndrewMultilingualNeural",
+    "en-US-ChristopherNeural",
+    "en-US-GuyNeural",
+]
 
 def get_duration(file_path):
     cmd = [
@@ -16,8 +21,24 @@ def get_duration(file_path):
     result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return float(result.stdout)
 
+async def generate_voice_resilient(text, raw_audio):
+    for attempt in range(4):
+        voice = VOICES[attempt % len(VOICES)]
+        try:
+            communicate = edge_tts.Communicate(text, voice, rate="-3%")
+            await communicate.save(raw_audio)
+            if os.path.exists(raw_audio) and os.path.getsize(raw_audio) > 1000:
+                return
+        except Exception as e:
+            print(f"Edge-TTS attempt {attempt + 1} ({voice}) failed: {e}")
+            await asyncio.sleep(2 + attempt * 2)
+
+    # Reliable HTTP fallback if Edge-TTS WebSocket is temporarily blocked
+    print("Falling back to gTTS for this scene...")
+    tts = gTTS(text=text, lang="en", tld="com", slow=False)
+    tts.save(raw_audio)
+
 def master_voice_with_ambient_bed(raw_voice, final_audio):
-    # Mixes clean neural narration with a subtle, low-frequency documentary pulse
     cmd = [
         "ffmpeg", "-y",
         "-i", raw_voice,
@@ -63,13 +84,12 @@ async def main():
         audio_path = f"public/assets/scene_{idx}.mp3"
         img_path = f"public/assets/scene_{idx}.jpg"
 
-        communicate = edge_tts.Communicate(scene["narration"], VOICE, rate="-3%")
-        await communicate.save(raw_audio)
+        await generate_voice_resilient(scene["narration"], raw_audio)
         master_voice_with_ambient_bed(raw_audio, audio_path)
 
         duration = round(get_duration(audio_path) + 0.65, 2)
         fetch_image_with_fallback(scene["visual_prompt"], img_path, 500 + idx)
-        time.sleep(1.2)
+        time.sleep(1.5)
 
         manifest["scenes"].append({
             "id": idx,
